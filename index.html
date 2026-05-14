@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>政府觀光組織圖</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #f4f6f8;
+    }
+    
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 10px;
+    }
+    
+    .chart-container {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      padding: 10px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    #chartdiv {
+      width: 100%;
+      height: 600px; /* 稍微增加高度以容納更多節點 */
+    }
+    
+    .legend {
+      text-align: center;
+      font-size: 0.9em;
+      color: #666;
+      margin-top: 10px;
+    }
+  </style>
+
+  <!-- Resources -->
+  <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/hierarchy.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+</head>
+<body>
+
+  <h2>政府觀光組織圖</h2>
+  
+  <div class="chart-container">
+    <div id="chartdiv"></div>
+  </div>
+  <div class="legend">提示：點擊圓圈可展開/收合節點，拖曳圓圈可調整位置。</div>
+
+  <!-- Chart code -->
+  <script>
+  am5.ready(function() {
+
+    // Create root element
+    var root = am5.Root.new("chartdiv");
+
+    // Set themes
+    root.setThemes([
+      am5themes_Animated.new(root)
+    ]);
+
+    // Data Structure: 交通部 -> 觀光署 -> 各級單位
+    var data = {
+      name: "交通部",
+      value: 120,
+      children: [
+        {
+          name: "觀光署",
+          value: 110,
+          children: [
+            // 1. 署本部 - 核心業務組
+            {
+              name: "核心業務(6組)",
+              value: 30,
+              children: [
+                { name: "企劃組", value: 10 },
+                { name: "國際組", value: 10 },
+                { name: "旅行業組", value: 10 },
+                { name: "旅宿組", value: 10 },
+                { name: "景區發展組", value: 10 },
+                { name: "旅遊推廣組", value: 10 }
+              ]
+            },
+            // 2. 署本部 - 行政單位
+            {
+              name: "行政單位(5室)",
+              value: 20,
+              children: [
+                { name: "秘書室", value: 5 },
+                { name: "人事室", value: 5 },
+                { name: "主計室", value: 5 },
+                { name: "政風室", value: 5 },
+                { name: "資訊室", value: 5 }
+              ]
+            },
+            // 3. 國家風景區 (13處)
+            {
+              name: "國家風景區(13處)",
+              value: 50,
+              children: [
+                // 北部
+                { name: "東北角及宜蘭", value: 8 },
+                { name: "北海岸及觀音山", value: 8 },
+                // 中部
+                { name: "參山", value: 8 },
+                { name: "日月潭", value: 8 },
+                // 南部
+                { name: "阿里山", value: 8 },
+                { name: "雲嘉南濱海", value: 8 },
+                { name: "西拉雅", value: 8 },
+                { name: "茂林", value: 8 },
+                { name: "大鵬灣", value: 8 },
+                // 東部
+                { name: "花東縱谷", value: 8 },
+                { name: "東部海岸", value: 8 },
+                // 離島
+                { name: "澎湖", value: 8 },
+                { name: "馬祖", value: 8 }
+              ]
+            },
+            // 4. 對外服務與駐外
+            {
+              name: "對外與服務",
+              value: 60,
+              children: [
+                { 
+                  name: "旅服中心", 
+                  value: 15,
+                  children: [
+                    { name: "桃園機場", value: 5 },
+                    { name: "高雄機場", value: 5 },
+                    { name: "臺北(含分處)", value: 5 }
+                  ] 
+                },
+                { 
+                  name: "駐外辦事處", 
+                  value: 45,
+                  children: [
+                    // 東北亞
+                    { name: "東京", value: 5 },
+                    { name: "大阪", value: 5 },
+                    { name: "首爾", value: 5 },
+                    { name: "釜山", value: 5 },
+                    // 東南亞
+                    { name: "新加坡", value: 5 },
+                    { name: "吉隆坡", value: 5 },
+                    { name: "曼谷", value: 5 },
+                    { name: "胡志明市", value: 5 },
+                    // 中港澳
+                    { name: "香港", value: 5 },
+                    { name: "北京", value: 5 },
+                    { name: "上海", value: 5 },
+                    { name: "福州", value: 5 },
+                    // 美洲
+                    { name: "紐約", value: 5 },
+                    { name: "舊金山", value: 5 },
+                    { name: "洛杉磯", value: 5 },
+                    // 歐洲
+                    { name: "法蘭克福", value: 5 },
+                    { name: "倫敦", value: 5 }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        // 平行參考單位 (非觀光署直轄，但相關)
+        {
+            name: "其他相關單位",
+            value: 20,
+            children: [
+                { name: "國家公園署(內政部)", value: 5 },
+                { name: "林業署(森林遊樂區)", value: 5 }
+            ]
+        }
+      ]
+    };
+
+    // Create wrapper container
+    var container = root.container.children.push(
+      am5.Container.new(root, {
+        width: am5.percent(100),
+        height: am5.percent(100),
+        layout: root.verticalLayout
+      })
+    );
+
+    // Create series
+    var series = container.children.push(
+      am5hierarchy.ForceDirected.new(root, {
+        singleBranchOnly: false,
+        downDepth: 1, // 初始展開深度
+        topDepth: 1,
+        initialDepth: 2, // 設定初始展開層級
+        maxRadius: 60,   // 調整最大半徑，讓主節點更明顯
+        minRadius: 18,   // 調整最小半徑
+        valueField: "value",
+        categoryField: "name",
+        childDataField: "children",
+        idField: "name",
+        linkWithStrength: 0.3,
+        linkWithField: "linkWith",
+        manyBodyStrength: -18, // 增加斥力
+        centerStrength: 0.8
+      })
+    );
+
+    // 設定顏色邏輯
+    series.get("colors").set("step", 1);
+
+    // 設定標籤文字樣式
+    series.labels.template.setAll({
+      fontSize: 11,
+      fill: am5.color(0x000000),
+      text: "{name}",
+      oversizedBehavior: "fit" // 確保文字適應圓圈
+    });
+    
+    // 設定節點樣式
+    series.nodes.template.setAll({
+      tooltipText: "{name}",
+      cursorOverStyle: "pointer"
+    });
+
+    series.data.setAll([data]);
+    series.set("selectedDataItem", series.dataItems[0]);
+
+    // Make stuff animate on load
+    series.appear(1000, 100);
+
+  }); // end am5.ready()
+  </script>
+
+</body>
+</html>
